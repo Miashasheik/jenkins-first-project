@@ -87,7 +87,7 @@ pipeline {
             echo 'Pipeline failed!'
         }
         always{
-            echo "pipeline execution finished"
+            echo "pipeline execution finished "
         }
     }
 }
