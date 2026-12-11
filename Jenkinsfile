@@ -2,7 +2,7 @@
 pipeline {
     agent any
 
-     parameters {
+    parameters {
         choice(
             name: 'ENVIRONMENT',
             choices: ['dev', 'qa', 'prod'],
@@ -11,16 +11,13 @@ pipeline {
     }
 
     stages {
-
         stage('Checkout') {
-
             steps {
                 checkout scm
             }
         }
 
         stage('Build') {
-            
             steps {
                 echo "Selected environment: ${params.ENVIRONMENT}"
                 echo 'Preparing application'
@@ -28,9 +25,17 @@ pipeline {
             }
         }
 
+        // stage('Test') {
+        //     steps {
+        //         sh 'test -f index.html'
+        //         echo 'Application test successful'
+        //     }
+        // }
+
         stage('Test') {
             steps {
-                sh 'test -f index.html'
+                echo 'Running application tests'
+                sh 'test -f abc.html'
                 echo 'Application test successful'
             }
         }
@@ -45,17 +50,16 @@ pipeline {
 
         stage('Deploy') {
             when {
-               expression {
-                     params.ENVIRONMENT == 'dev'
-           }
-       }
+                expression {
+                    params.ENVIRONMENT == 'dev'
+                }
+            }
 
             steps {
-
                 echo "Deploying application to ${params.ENVIRONMENT}"
                 sh '''
                     sudo cp index.html /usr/share/nginx/html/index.html
-                    
+
                 '''
             }
         }
@@ -86,8 +90,8 @@ pipeline {
         failure {
             echo 'Pipeline failed!'
         }
-        always{
-            echo "pipeline execution finished "
+        always {
+            echo 'pipeline execution finished '
         }
     }
 }
