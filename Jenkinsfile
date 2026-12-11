@@ -44,6 +44,12 @@ pipeline {
         }
 
         stage('Deploy') {
+            when {
+               expression {
+                     params.ENVIRONMENT == 'dev'
+           }
+       }
+
             steps {
 
                 echo "Deploying application to ${params.ENVIRONMENT}"
