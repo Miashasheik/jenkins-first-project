@@ -2,10 +2,18 @@
 pipeline {
     agent any
 
+     parameters {
+        choice(
+            name: 'ENVIRONMENT',
+            choices: ['dev', 'qa', 'prod'],
+            description: 'Select deployment environment'
+        )
+    }
+
     stages {
 
         stage('Checkout') {
-            
+
             steps {
                 checkout scm
             }
