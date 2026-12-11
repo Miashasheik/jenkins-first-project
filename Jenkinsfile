@@ -20,9 +20,9 @@ pipeline {
         }
 
         stage('Build') {
-            echo "Selected environment: ${params.ENVIRONMENT}"
+            
             steps {
-                
+                echo "Selected environment: ${params.ENVIRONMENT}"
                 echo 'Preparing application'
                 sh 'ls -l'
             }
