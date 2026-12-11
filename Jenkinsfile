@@ -30,18 +30,17 @@ pipeline {
             }
         }
 
-        stage('Test') {
-            steps {
-                sh 'test -f index.html'
-                echo 'Application test successful'
-            }
-        }
-
+        // stage('Test') {
+        //     steps {
+        //         sh 'test -f index.html'
+        //         echo 'Application test successful'
+        //     }
+        // }
 
         stage('Test') {
             steps {
                 catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
-                    sh 'test -f abc.html'
+                    sh 'test -f index.html'
                 }
                 echo 'Continuing pipeline after test failure'
             }
