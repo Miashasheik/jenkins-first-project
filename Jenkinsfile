@@ -20,8 +20,9 @@ pipeline {
         }
 
         stage('Build') {
+            echo "Selected environment: ${params.ENVIRONMENT}"
             steps {
-                echo "Selected environment: ${params.ENVIRONMENT}"
+                
                 echo 'Preparing application'
                 sh 'ls -l'
             }
@@ -44,9 +45,11 @@ pipeline {
 
         stage('Deploy') {
             steps {
+
+                echo "Deploying application to ${params.ENVIRONMENT}"
                 sh '''
                     sudo cp index.html /usr/share/nginx/html/index.html
-                    echo "Deploying application to ${params.ENVIRONMENT}"
+                    
                 '''
             }
         }
