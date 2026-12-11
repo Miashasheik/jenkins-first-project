@@ -16,14 +16,22 @@ pipeline {
                 checkout scm
             }
         }
-
+        
         stage('Build') {
             steps {
-                echo "Selected environment: ${params.ENVIRONMENT}"
-                echo 'Preparing application'
-                sh 'ls -l'
+                echo "Build Number: ${BUILD_NUMBER}"
+                echo "Job Name: ${JOB_NAME}"
+                echo "Workspace: ${WORKSPACE}"
             }
         }
+
+        // stage('Build') {
+        //     steps {
+        //         echo "Selected environment: ${params.ENVIRONMENT}"
+        //         echo 'Preparing application'
+        //         sh 'ls -l'
+        //     }
+        // }
 
         // stage('Test') {
         //     steps {
