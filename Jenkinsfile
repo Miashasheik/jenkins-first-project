@@ -30,12 +30,22 @@ pipeline {
             }
         }
 
-        // stage('Test') {
-        //     steps {
-        //         sh 'test -f index.html'
-        //         echo 'Application test successful'
-        //     }
-        // }
+        stage('Credentials Practice') {
+            steps {
+                withCredentials([
+            usernamePassword(
+                credentialsId: 'demo-credential',
+                usernameVariable: 'MY_USER',
+                passwordVariable: 'MY_PASSWORD'
+            )
+        ]) {
+                    sh '''
+                echo "Username is: $MY_USER"
+                echo "Password is hidden"
+            '''
+                }
+            }
+        }
 
         stage('Test') {
             steps {
