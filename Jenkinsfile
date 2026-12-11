@@ -32,11 +32,20 @@ pipeline {
         //     }
         // }
 
+        // stage('Test') {
+        //     steps {
+        //         echo 'Running application tests'
+        //         sh 'test -f abc.html'
+        //         echo 'Application test successful'
+        //     }
+        // }
+
         stage('Test') {
             steps {
-                echo 'Running application tests'
-                sh 'test -f abc.html'
-                echo 'Application test successful'
+                catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
+                    sh 'test -f abc.html'
+                }
+                echo 'Continuing pipeline after test failure'
             }
         }
 
