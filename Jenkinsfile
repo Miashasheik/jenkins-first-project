@@ -37,13 +37,6 @@ pipeline {
             }
         }
 
-        // stage('Test') {
-        //     steps {
-        //         echo 'Running application tests'
-        //         sh 'test -f abc.html'
-        //         echo 'Application test successful'
-        //     }
-        // }
 
         stage('Test') {
             steps {
