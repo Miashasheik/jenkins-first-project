@@ -1,16 +1,21 @@
 
 pipeline {
     agent {
-        node {
-            label 'SAMPLE'
-        }
+        label 'SAMPLE'
+    }
+
+    parameters {
+        choice(
+            name: 'ENVIRONMENT',
+            choices: ['dev', 'qa', 'prod'],
+            description: 'Select deployment environment'
+        )
     }
 
     stages {
         stage('Check Agent') {
             steps {
                 echo 'Running on Jenkins Agent'
-
                 sh 'hostname'
                 sh 'whoami'
                 sh 'java -version'
@@ -23,17 +28,7 @@ pipeline {
                 sh 'ls -l'
             }
         }
-    }
 
-    parameters {
-        choice(
-            name: 'ENVIRONMENT',
-            choices: ['dev', 'qa', 'prod'],
-            description: 'Select deployment environment'
-        )
-    }
-
-    
         stage('Checkout') {
             steps {
                 checkout scm
@@ -44,11 +39,9 @@ pipeline {
             steps {
                 echo "Selected environment: ${params.ENVIRONMENT}"
                 echo 'Preparing application'
-
                 echo "Build Number: ${BUILD_NUMBER}"
                 echo "Job Name: ${JOB_NAME}"
                 echo "Workspace: ${WORKSPACE}"
-
                 sh 'ls -l'
             }
         }
@@ -56,16 +49,16 @@ pipeline {
         stage('Credentials Practice') {
             steps {
                 withCredentials([
-            usernamePassword(
-                credentialsId: 'demo-credential',
-                usernameVariable: 'MY_USER',
-                passwordVariable: 'MY_PASSWORD'
-            )
-        ]) {
+                    usernamePassword(
+                        credentialsId: 'demo-credential',
+                        usernameVariable: 'MY_USER',
+                        passwordVariable: 'MY_PASSWORD'
+                    )
+                ]) {
                     sh '''
-                echo "Username is: $MY_USER"
-                echo "Password is hidden"
-            '''
+                        echo "Username is: $MY_USER"
+                        echo "Password is hidden"
+                    '''
                 }
             }
         }
@@ -75,15 +68,13 @@ pipeline {
                 catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
                     sh 'test -f index.html'
                 }
-                echo 'Continuing pipeline after test failure'
+                echo 'Continuing pipeline after test'
             }
         }
 
         stage('Install Nginx') {
             steps {
-                sh '''
-                    sudo dnf install nginx -y
-                '''
+                sh 'sudo dnf install nginx -y'
             }
         }
 
@@ -93,13 +84,9 @@ pipeline {
                     params.ENVIRONMENT == 'dev'
                 }
             }
-
             steps {
-                echo "Deploying application to ${params.ENVIRONMENT}"
-                sh '''
-                    sudo cp index.html /usr/share/nginx/html/index.html
-
-                '''
+                echo "Deploying to ${params.ENVIRONMENT}"
+                sh 'sudo cp index.html /usr/share/nginx/html/index.html'
             }
         }
 
@@ -114,9 +101,7 @@ pipeline {
 
         stage('Verify') {
             steps {
-                sh '''
-                    curl -f http://localhost
-                '''
+                sh 'curl -f http://localhost'
             }
         }
     }
@@ -125,12 +110,11 @@ pipeline {
         success {
             echo 'Application deployed successfully!'
         }
-
         failure {
             echo 'Pipeline failed!'
         }
         always {
-            echo 'pipeline execution finished '
+            echo 'Pipeline execution finished'
         }
     }
-
+}
