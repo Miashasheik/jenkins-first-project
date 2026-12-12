@@ -1,8 +1,27 @@
 
 pipeline {
     agent {
-        node{
+        node {
             label 'SAMPLE'
+        }
+    }
+
+    stages {
+        stage('Check Agent') {
+            steps {
+                echo 'Running on Jenkins Agent'
+
+                sh 'hostname'
+                sh 'whoami'
+                sh 'java -version'
+            }
+        }
+
+        stage('Check Workspace') {
+            steps {
+                sh 'pwd'
+                sh 'ls -l'
+            }
         }
     }
 
