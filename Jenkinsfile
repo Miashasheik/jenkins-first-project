@@ -33,7 +33,7 @@ pipeline {
         )
     }
 
-    stages {
+    
         stage('Checkout') {
             steps {
                 checkout scm
@@ -133,4 +133,4 @@ pipeline {
             echo 'pipeline execution finished '
         }
     }
-}
+
