@@ -29,9 +29,11 @@ pipeline {
             }
         }
 
-        stage('Checkout') {
+        stage('GitHub Authentication') {
             steps {
-                checkout scm
+                git branch: 'main',
+            credentialsId: 'github-token',
+            url: 'https://github.com/Miashasheik/jenkins-first-project.git'
             }
         }
 
