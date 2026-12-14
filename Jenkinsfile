@@ -128,7 +128,7 @@ pipeline {
         stage('Deploy') {
             when {
                 expression {
-                    params.ENVIRONMENT == 'dev'
+                    params.ENVIRONMENT == 'qa'
                 }
             }
             steps {
