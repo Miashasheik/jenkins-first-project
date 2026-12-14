@@ -47,6 +47,11 @@ pipeline {
             }
         }
 
+        stage('Failure Practice') {
+            steps {
+                sh 'exit 1'
+            }
+        }
         stage('Docker Build') {
             steps {
                 sh '''
