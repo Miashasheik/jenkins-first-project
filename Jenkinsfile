@@ -46,18 +46,7 @@ pipeline {
             }
         }
 
-        stage('Failure Practice') {
-            steps {
-                catchError(
-            buildResult: 'SUCCESS',
-            stageResult: 'SUCCESS'
-        ) {
-                    sh 'exit 1'
-                }
-
-                echo 'Failure was handled'
-            }
-        }
+    
 
         stage('Docker Build') {
             steps {
