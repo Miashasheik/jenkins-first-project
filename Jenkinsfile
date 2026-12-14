@@ -41,6 +41,7 @@ pipeline {
             }
         }
 
+
         stage('Failure Practice') {
             steps {
                 sh 'exit 1'
