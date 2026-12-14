@@ -113,13 +113,7 @@ pipeline {
         }
 
         stage('Deploy') {
-            when {
-                expression {
-                    params.ENVIRONMENT == 'dev'
-                }
-            }
             steps {
-                echo "Deploying to ${params.ENVIRONMENT}"
                 sh 'sudo cp index.html /usr/share/nginx/html/index.html'
             }
         }
