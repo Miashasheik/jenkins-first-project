@@ -47,6 +47,7 @@ pipeline {
                 sh 'exit 1'
             }
         }
+        
         stage('Docker Build') {
             steps {
                 sh '''
