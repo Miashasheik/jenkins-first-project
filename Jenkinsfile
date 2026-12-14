@@ -46,8 +46,6 @@ pipeline {
             }
         }
 
-    
-
         stage('Docker Build') {
             steps {
                 sh '''
@@ -116,16 +114,21 @@ pipeline {
 
         stage('Deploy to dev') {
             when {
-                expression {
-                    params.ENVIRONMENT == 'dev'
-                }
+                expression { params.ENVIRONMENT == 'dev' }
             }
             steps {
-                echo 'Deploying to dev server'
-                sh 'sudo cp index.html /usr/share/nginx/html/index.html'
+                sh '''
+            docker stop my-app || true
+            docker rm my-app || true
+
+            docker pull $DOCKER_IMAGE:$BUILD_NUMBER
+
+            docker run -d -p 80:80 \
+              --name my-app \
+              $DOCKER_IMAGE:$BUILD_NUMBER
+        '''
             }
         }
-
 
         stage('Production Approval') {
             when {
