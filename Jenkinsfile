@@ -7,13 +7,7 @@ pipeline {
         DOCKER_IMAGE = 'maahirasheik/jenkins-first-project'
     }
 
-    parameters {
-        choice(
-            name: 'ENVIRONMENT',
-            choices: ['dev', 'qa', 'prod'],
-            description: 'Select deployment environment'
-        )
-    }
+  
 
     stages {
         stage('Check Agent') {
