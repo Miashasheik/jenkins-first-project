@@ -106,11 +106,6 @@ pipeline {
             }
         }
 
-        stage('Install Nginx') {
-            steps {
-                sh 'sudo dnf install nginx -y'
-            }
-        }
 
         stage('Deploy to dev') {
             when {
@@ -142,14 +137,7 @@ pipeline {
             }
         }
 
-        stage('Start Nginx') {
-            steps {
-                sh '''
-                    sudo systemctl enable nginx
-                    sudo systemctl restart nginx
-                '''
-            }
-        }
+    
 
         stage('Verify') {
             steps {
