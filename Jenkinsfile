@@ -7,8 +7,6 @@ pipeline {
         DOCKER_IMAGE = 'maahirasheik/jenkins-first-project'
     }
 
-  
-
     stages {
         stage('Check Agent') {
             steps {
@@ -41,15 +39,19 @@ pipeline {
             }
         }
 
-
         stage('Failure Practice') {
             steps {
-                sh 'exit 1'
+                catchError(
+            buildResult: 'SUCCESS',
+            stageResult: 'SUCCESS'
+        ) {
+                    sh 'exit 1'
+                }
+
+                echo 'Failure was handled'
             }
         }
 
-
-        
         stage('Docker Build') {
             steps {
                 sh '''
