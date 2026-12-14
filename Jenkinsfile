@@ -3,6 +3,13 @@ pipeline {
     agent {
         label 'SAMPLE'
     }
+    parameters {
+        choice(
+        name: 'ENVIRONMENT',
+        choices: ['dev', 'qa', 'prod'],
+        description: 'Select environment'
+    )
+    }
     environment {
         DOCKER_IMAGE = 'maahirasheik/jenkins-first-project'
     }
@@ -119,8 +126,15 @@ pipeline {
         }
 
         stage('Deploy') {
+            when {
+                expression {
+                    params.ENVIRONMENT == 'dev'
+                }
+            }
             steps {
+                echo 'Deploying to DEV server'
                 sh 'sudo cp index.html /usr/share/nginx/html/index.html'
+                
             }
         }
 
