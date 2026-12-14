@@ -128,13 +128,19 @@ pipeline {
         stage('Deploy') {
             when {
                 expression {
-                    params.ENVIRONMENT == 'qa'
+                    params.ENVIRONMENT == 'dev'
                 }
             }
             steps {
                 echo 'Deploying to DEV server'
                 sh 'sudo cp index.html /usr/share/nginx/html/index.html'
-                
+            }
+        }
+
+        stage('Production Approval') {
+            steps {
+                input message: 'Approve production deployment?',
+              ok: 'Approve'
             }
         }
 
