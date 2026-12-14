@@ -125,10 +125,10 @@ pipeline {
             }
         }
 
-        stage('Deploy') {
+        stage('Deploy to prod') {
             when {
                 expression {
-                    params.ENVIRONMENT == 'dev'
+                    params.ENVIRONMENT == 'prod'
                 }
             }
             steps {
