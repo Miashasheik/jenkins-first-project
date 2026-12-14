@@ -132,12 +132,18 @@ pipeline {
                 }
             }
             steps {
-                echo 'Deploying to DEV server'
+                echo 'Deploying to Prod server'
                 sh 'sudo cp index.html /usr/share/nginx/html/index.html'
             }
         }
 
+
         stage('Production Approval') {
+            when {
+                expression {
+                    params.ENVIRONMENT == 'prod'
+                }
+            }
             steps {
                 input message: 'Approve production deployment?',
               ok: 'Approve'
