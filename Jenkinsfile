@@ -125,14 +125,14 @@ pipeline {
             }
         }
 
-        stage('Deploy to prod') {
+        stage('Deploy to dev') {
             when {
                 expression {
-                    params.ENVIRONMENT == 'prod'
+                    params.ENVIRONMENT == 'dev'
                 }
             }
             steps {
-                echo 'Deploying to Prod server'
+                echo 'Deploying to dev server'
                 sh 'sudo cp index.html /usr/share/nginx/html/index.html'
             }
         }
