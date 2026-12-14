@@ -3,6 +3,9 @@ pipeline {
     agent {
         label 'SAMPLE'
     }
+    environment {
+        DOCKER_IMAGE = 'maahirasheik/jenkins-first-project'
+    }
 
     parameters {
         choice(
@@ -37,6 +40,22 @@ pipeline {
             }
         }
 
+        stage('Test') {
+            steps {
+                sh 'test -f index.html'
+                echo 'Test passed'
+            }
+        }
+
+        stage('Docker Build') {
+            steps {
+                sh '''
+            docker --version
+            docker build -t $DOCKER_IMAGE:$BUILD_NUMBER .
+        '''
+            }
+        }
+
         stage('Docker Hub Login') {
             steps {
                 withCredentials([
@@ -51,6 +70,12 @@ pipeline {
                     -u "$DOCKER_USER" --password-stdin
             '''
                 }
+            }
+        }
+
+        stage('Docker Push') {
+            steps {
+                sh 'docker push $DOCKER_IMAGE:$BUILD_NUMBER'
             }
         }
 
@@ -79,15 +104,6 @@ pipeline {
                         echo "Password is hidden"
                     '''
                 }
-            }
-        }
-
-        stage('Test') {
-            steps {
-                catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
-                    sh 'test -f index.html'
-                }
-                echo 'Continuing pipeline after test'
             }
         }
 
